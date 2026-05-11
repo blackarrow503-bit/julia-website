@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Julia Joseph — Premium Sweepstakes Gaming{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #090d13;
+      --bg2:     #0d1220;
+      --surface: #101827;
+      --card:    #141e2e;
+      --card2:   #19253a;
+      --border:  #1e2d42;
+      --border2: #243347;
+      --neon:    #00ff87;
+      --neon2:   #00ccff;
+      --neon3:   #7b61ff;
+      --gold:    #f5c518;
+      --red:     #ff3d5e;
+      --text:    #dce8f5;
+      --muted:   #4a6480;
+      --muted2:  #7090a8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,255,135,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 90% 20%, rgba(0,204,255,0.03) 0%, transparent 50%);
+    }
+    a{color:var(--neon);text-decoration:none;transition:color .2s}
+    a:hover{color:#fff}
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--neon)}
+
+    /* ── NAVBAR ── */
+    nav{
+      background:rgba(9,13,19,0.92);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+      padding:0 2rem;
+      display:flex;align-items:center;justify-content:space-between;
+      height:62px;position:sticky;top:0;z-index:200;
+    }
+    .nav-brand{
+      font-family:'Orbitron',sans-serif;
+      font-weight:900;font-size:1.15rem;
+      color:#fff;letter-spacing:2px;
+      display:flex;align-items:center;gap:0.5rem;
+    }
+    .nav-brand .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--neon);
+      box-shadow:0 0 8px var(--neon);
+      animation:pulse 2s infinite;
+    }
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(0.8)}}
+    .nav-links{display:flex;gap:0.3rem;align-items:center}
+    .nav-links a{
+      color:var(--muted2);font-size:0.88rem;font-weight:500;
+      padding:0.4rem 0.8rem;border-radius:6px;transition:all .2s;letter-spacing:.3px;
+    }
+    .nav-links a:hover{color:#fff;background:rgba(255,255,255,0.05)}
+
+    /* ── BUTTONS ── */
+    .btn{
+      display:inline-flex;align-items:center;gap:0.4rem;
+      padding:0.5rem 1.4rem;border-radius:8px;
+      font-weight:600;font-size:0.88rem;cursor:pointer;
+      border:none;transition:all .2s;letter-spacing:.3px;
+      font-family:'DM Sans',sans-serif;
+    }
+    .btn-neon{
+      background:var(--neon);color:#000;
+      box-shadow:0 0 20px rgba(0,255,135,0.25);
+    }
+    .btn-neon:hover{background:#22ffaa;transform:translateY(-1px);box-shadow:0 0 30px rgba(0,255,135,0.4);color:#000}
+    .btn-outline{
+      background:transparent;
+      border:1px solid var(--border2);color:var(--muted2);
+    }
+    .btn-outline:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,255,135,0.05)}
+    .btn-cyan{background:var(--neon2);color:#000}
+    .btn-cyan:hover{background:#22ddff;color:#000}
+    .btn-red{background:var(--red);color:#fff}
+    .btn-gold{background:var(--gold);color:#000}
+    .btn-sm{padding:0.3rem 0.7rem;font-size:0.78rem}
+    .btn-lg{padding:0.75rem 2.2rem;font-size:1rem}
+
+    /* ── FLASH ── */
+    .flashes{padding:0.7rem 2rem}
+    .flash{padding:.65rem 1.2rem;border-radius:8px;margin-bottom:.4rem;font-weight:500;font-size:.88rem;display:flex;align-items:center;gap:.6rem}
+    .flash.success{background:rgba(0,255,135,.08);border:1px solid rgba(0,255,135,.25);color:var(--neon)}
+    .flash.danger {background:rgba(255,61,94,.08); border:1px solid rgba(255,61,94,.25); color:var(--red)}
+    .flash.warning{background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.25);color:var(--gold)}
+    .flash.info   {background:rgba(0,204,255,.08); border:1px solid rgba(0,204,255,.25); color:var(--neon2)}
+
+    /* ── LAYOUT ── */
+    main{max-width:1200px;margin:0 auto;padding:2rem}
+
+    /* ── CARDS ── */
+    .card{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:14px;padding:1.5rem;
+    }
+    .card-glow{box-shadow:0 0 40px rgba(0,255,135,0.05)}
+
+    /* ── FORM ── */
+    .form-group{margin-bottom:1.2rem}
+    label{display:block;margin-bottom:.45rem;font-weight:500;color:var(--muted2);font-size:.82rem;text-transform:uppercase;letter-spacing:.8px}
+    input,select,textarea{
+      width:100%;padding:.7rem 1rem;
+      background:var(--bg2);border:1px solid var(--border);
+      border-radius:9px;color:var(--text);
+      font-family:'DM Sans',sans-serif;font-size:.95rem;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    input:focus,select:focus,textarea:focus{
+      outline:none;border-color:var(--neon);
+      box-shadow:0 0 0 3px rgba(0,255,135,.1);
+    }
+    select option{background:var(--card)}
+
+    /* ── TABLE ── */
+    table{width:100%;border-collapse:collapse;font-size:.88rem}
+    th{text-align:left;padding:.65rem 1rem;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid var(--border)}
+    td{padding:.65rem 1rem;border-bottom:1px solid rgba(30,45,66,.5)}
+    tr:hover td{background:rgba(0,255,135,.02)}
+
+    /* ── BADGE ── */
+    .badge{padding:.2rem .6rem;border-radius:5px;font-size:.73rem;font-weight:700;letter-spacing:.3px}
+    .badge-pending {background:rgba(245,197,24,.15);color:var(--gold)}
+    .badge-approved{background:rgba(0,255,135,.15);color:var(--neon)}
+    .badge-rejected{background:rgba(255,61,94,.15); color:var(--red)}
+
+    /* ── DIVIDER ── */
+    .divider{border:none;border-top:1px solid var(--border);margin:0}
+
+    /* ── FOOTER ── */
+    footer{
+      background:var(--surface);border-top:1px solid var(--border);
+      padding:2.5rem 2rem;margin-top:5rem;
+    }
+    .footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem}
+    .footer-col h4{font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:1.5px;color:var(--muted2);text-transform:uppercase;margin-bottom:1rem}
+    .footer-col p,.footer-col a{color:var(--muted);font-size:.83rem;line-height:1.8;display:block}
+    .footer-col a:hover{color:var(--neon)}
+    .footer-brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;letter-spacing:2px;margin-bottom:.6rem}
+    .footer-bottom{max-width:1200px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+    .footer-bottom p{color:var(--muted);font-size:.78rem}
+    @media(max-width:700px){
+      .footer-inner{grid-template-columns:1fr}
+      .footer-bottom{flex-direction:column;text-align:center}
+    }
+
+    /* ── MOBILE NAV ── */
+    .hamburger{display:none;font-size:1.3rem;cursor:pointer;color:var(--text);background:none;border:none;padding:.3rem}
+    @media(max-width:768px){
+      .nav-links{display:none;flex-direction:column;position:absolute;top:62px;left:0;right:0;background:rgba(9,13,19,.98);backdrop-filter:blur(16px);padding:1.2rem 1.5rem;gap:.5rem;border-bottom:1px solid var(--border)}
+      .nav-links.open{display:flex}
+      .hamburger{display:block}
+      main{padding:1rem}
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">
+    <div class="dot"></div>
+    JULIA JOSEPH
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="/"><i class="fa fa-home"></i> Home</a>
+    <a href="/promotions"><i class="fa fa-gift"></i> Promotions</a>
+    <a href="/contact"><i class="fa fa-phone"></i> Contact</a>
+    <a href="/bingo"><i class="fa fa-th"></i> Bingo</a>
+    {% if session.user_id %}
+      <a href="/dashboard"><i class="fa fa-chart-bar"></i> Dashboard</a>
+      <a href="/deposit"><i class="fa fa-arrow-up"></i> Deposit</a>
+      <a href="/withdraw"><i class="fa fa-arrow-down"></i> Withdraw</a>
+      {% if session.is_admin %}<a href="/admin" style="color:var(--neon)"><i class="fa fa-cog"></i> Admin</a>{% endif %}
+      <a href="/logout" class="btn btn-outline btn-sm" style="margin-left:.5rem">Logout</a>
+    {% else %}
+      <a href="/login" class="btn btn-outline btn-sm" style="margin-left:.5rem">Login</a>
+      <a href="/signup" class="btn btn-neon btn-sm">Sign Up</a>
+    {% endif %}
+  </div>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <i class="fa fa-bars"></i>
+  </button>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flashes">
+      {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">
+          {% if cat=='success' %}<i class="fa fa-check-circle"></i>
+          {% elif cat=='danger' %}<i class="fa fa-times-circle"></i>
+          {% elif cat=='warning' %}<i class="fa fa-exclamation-triangle"></i>
+          {% else %}<i class="fa fa-info-circle"></i>{% endif %}
+          {{ msg }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">JULIA JOSEPH</div>
+      <p>Premium sweepstakes gaming experience. Open 24×7, secure and fast payouts.</p>
+      <div style="display:flex;gap:.8rem;margin-top:1rem">
+        <a href="https://t.me/juwa_recharge_bot" target="_blank" style="color:var(--neon2);font-size:1.3rem"><i class="fab fa-telegram"></i></a>
+        <a href="https://www.facebook.com/profile.php?id=100073108195978" target="_blank" style="color:#1877f2;font-size:1.3rem"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="/">Home</a>
+      <a href="/promotions">Promotions</a>
+      <a href="/deposit">Deposit</a>
+      <a href="/withdraw">Withdraw</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Payment Methods</h4>
+      <p>💵 CashApp — $lucky7new</p>
+      <p>🏦 Chime — $Abigail-Sandoval-15</p>
+      <p>◎ Solana (SOL)</p>
+      <p>⟠ Ethereum (ETH)</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Julia Joseph Gaming. All rights reserved.</p>
+    <p style="color:var(--muted)">Must be 18+ · Play Responsibly</p>
+  </div>
+</footer>
+
+<!-- FLOATING CHAT BUTTON -->
+<a href="https://t.me/juwa_recharge_bot" target="_blank" class="chat-float" title="Chat on Telegram">
+  <i class="fab fa-telegram"></i>
+  <span class="chat-tooltip">Chat with us!</span>
+</a>
+
+<style>
+.chat-float{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#229ED9,#1a7fc1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;color:#fff;
+  box-shadow:0 4px 20px rgba(34,158,217,.5);
+  transition:all .25s;
+  text-decoration:none;
+}
+.chat-float:hover{transform:scale(1.12) translateY(-3px);box-shadow:0 8px 30px rgba(34,158,217,.6);color:#fff}
+.chat-tooltip{
+  position:absolute;right:66px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);font-size:.78rem;font-weight:600;
+  padding:.35rem .8rem;border-radius:6px;
+  white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .2s;font-family:"DM Sans",sans-serif;
+}
+.chat-float:hover .chat-tooltip{opacity:1}
+</style>
+</body>
+</html>

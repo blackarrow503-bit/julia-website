@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block title %}Julia Joseph — Premium Sweepstakes Gaming{% endblock %}
+{% block extra_css %}
+<style>
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  padding:5rem 2rem 4rem;text-align:center;
+  background:linear-gradient(180deg,rgba(0,255,135,.04) 0%,transparent 60%);
+  border-bottom:1px solid var(--border);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%,rgba(0,255,135,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 30% 20% at 20% 50%,rgba(0,204,255,.04) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 20% at 80% 50%,rgba(123,97,255,.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(0,255,135,.08);border:1px solid rgba(0,255,135,.2);
+  color:var(--neon);padding:.3rem 1rem;border-radius:20px;
+  font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:1.8rem;
+}
+.hero-pill .live-dot{width:6px;height:6px;border-radius:50%;background:var(--neon);box-shadow:0 0 6px var(--neon);animation:pulse 1.5s infinite}
+.hero h1{
+  font-family:'Orbitron',sans-serif;font-weight:900;
+  font-size:clamp(2rem,5vw,4rem);line-height:1.08;
+  color:#fff;margin-bottom:1rem;letter-spacing:-1px;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:var(--muted2);font-size:1.05rem;max-width:480px;margin:0 auto 2rem;line-height:1.6}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* STATS BAR */
+.stats-bar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;justify-content:center;gap:0;overflow-x:auto;
+}
+.stat-item{
+  padding:1rem 2rem;text-align:center;
+  border-right:1px solid var(--border);white-space:nowrap;
+}
+.stat-item:last-child{border-right:none}
+.stat-val{font-family:'Orbitron',sans-serif;font-size:1.3rem;font-weight:700;color:var(--neon)}
+.stat-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-top:.2rem}
+
+/* TICKER */
+.ticker-wrap{background:var(--card);border-bottom:1px solid var(--border);overflow:hidden;padding:.55rem 0}
+.ticker{display:flex;gap:3rem;animation:ticker 35s linear infinite;white-space:nowrap}
+.ticker span{color:var(--muted2);font-size:.82rem}
+.ticker span em{color:var(--neon);font-style:normal;font-weight:600}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION */
+.section-hd{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.section-sub{color:var(--muted2);font-size:.88rem;margin-bottom:2rem}
+
+/* GAMES GRID */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem}
+.game-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  transition:all .25s;cursor:pointer;position:relative;
+}
+.game-card:hover{transform:translateY(-5px);border-color:rgba(0,255,135,.4);box-shadow:0 8px 30px rgba(0,255,135,.1)}
+.game-thumb{
+  width:100%;height:130px;object-fit:cover;display:block;
+  background:var(--card2);
+}
+.game-thumb-fallback{
+  width:100%;height:130px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;
+}
+.game-card-body{padding:.75rem;display:flex;justify-content:space-between;align-items:center}
+.game-card-name{font-weight:600;font-size:.88rem;color:#fff}
+.game-card-play{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;color:#000;transition:all .2s;flex-shrink:0;
+}
+.game-card:hover .game-card-play{transform:scale(1.15)}
+.game-hot{
+  position:absolute;top:.5rem;right:.5rem;
+  background:var(--red);color:#fff;font-size:.62rem;font-weight:700;
+  padding:.15rem .45rem;border-radius:4px;letter-spacing:.3px;
+}
+
+/* PROMOS GRID */
+.promos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.promo-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1.5rem;position:relative;overflow:hidden;
+  transition:border-color .2s;
+}
+.promo-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--neon),var(--neon2));
+}
+.promo-card:hover{border-color:rgba(0,255,135,.3)}
+.promo-badge{
+  display:inline-block;
+  font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:700;
+  padding:.2rem .7rem;border-radius:4px;letter-spacing:.5px;margin-bottom:.8rem;
+  background:rgba(0,255,135,.1);color:var(--neon);border:1px solid rgba(0,255,135,.2);
+}
+.promo-big{font-family:'Orbitron',sans-serif;font-size:2.2rem;font-weight:900;color:#fff;line-height:1}
+.promo-card h3{font-size:1rem;font-weight:600;color:var(--text);margin:.4rem 0 .5rem}
+.promo-card p{color:var(--muted2);font-size:.82rem;line-height:1.5}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.feature{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.3rem;transition:border-color .2s;
+}
+.feature:hover{border-color:rgba(0,204,255,.3)}
+.feature-icon{font-size:1.6rem;margin-bottom:.7rem}
+.feature h3{font-size:.92rem;font-weight:600;color:#fff;margin-bottom:.3rem}
+.feature p{color:var(--muted2);font-size:.8rem;line-height:1.5}
+
+/* PAY GRID */
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-top:1.2rem}
+.pay-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:1rem;text-align:center;transition:border-color .2s;
+}
+.pay-item:hover{border-color:rgba(0,255,135,.3)}
+.pay-icon{font-size:1.6rem;margin-bottom:.4rem}
+.pay-name{font-size:.82rem;font-weight:600;color:var(--text)}
+.pay-tag{font-size:.72rem;color:var(--neon);margin-top:.2rem;font-family:monospace}
+
+section{padding:3.5rem 0}
+.section-divider{border:none;border-top:1px solid var(--border)}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pill"><span class="live-dot"></span> Open 24 × 7 Live</div>
+  <h1>Win Real Rewards<br>with <span>Julia Joseph</span></h1>
+  <p>Play premium sweepstakes games on any device. Fast deposits, lightning payouts.</p>
+  <div class="hero-btns">
+    <a href="/signup" class="btn btn-neon btn-lg"><i class="fa fa-bolt"></i> Get Started Free</a>
+    <a href="#games"  class="btn btn-outline btn-lg">View Games</a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-val">12+</div><div class="stat-lbl">Games</div></div>
+  <div class="stat-item"><div class="stat-val">24/7</div><div class="stat-lbl">Support</div></div>
+  <div class="stat-item"><div class="stat-val">$400</div><div class="stat-lbl">Max Daily Cashout</div></div>
+  <div class="stat-item"><div class="stat-val">40%</div><div class="stat-lbl">First Deposit Bonus</div></div>
+  <div class="stat-item" style="border-right:none"><div class="stat-val">&lt;1h</div><div class="stat-lbl">Payout Speed</div></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    {% set wins = [
+      ('K***a','$550','Orion Stars'),('R***d','$227','Fire Kirin'),
+      ('W***q','$85','Cash Machine'),('V***t','$167','Milky Way'),
+      ('T***u','$330','Vpower'),('B***t','$144','Game Vault'),
+      ('M***s','$410','Juwa'),('P***k','$98','Blue Dragon'),
+      ('K***a','$550','Orion Stars'),('R***d','$227','Fire Kirin'),
+      ('W***q','$85','Cash Machine'),('V***t','$167','Milky Way'),
+    ] %}
+    {% for u,a,g in wins %}<span>🏆 {{ u }} redeemed <em>{{ a }}</em> from {{ g }}</span>{% endfor %}
+  </div>
+</div>
+
+<main>
+  <!-- GAMES -->
+  <section id="games">
+    <div class="section-hd">Our Games</div>
+    <p class="section-sub">Click any game to open the player portal directly</p>
+    <div class="games-grid">
+      {% for game in games %}
+      <div class="game-card" onclick="{% if game.player_link %}window.open('{{ game.player_link }}','_blank'){% else %}window.location='/signup'{% endif %}">
+        <!-- Thumbnail: use image if available, else styled gradient card -->
+        {% if game.image_url %}
+          <img class="game-thumb" src="{{ game.image_url }}" alt="{{ game.name }}"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        {% endif %}
+        <div class="game-thumb-fallback" style="{% if game.image_url %}display:none;{% endif %}background:linear-gradient(135deg,{{ game.color }}22,#0d1220 80%);flex-direction:column;gap:.4rem">
+          <div style="font-size:2rem">🎰</div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:.65rem;font-weight:700;color:{{ game.color }};letter-spacing:.5px">{{ game.name|upper }}</div>
+          <div style="width:40px;height:2px;background:{{ game.color }};border-radius:1px;opacity:.6"></div>
+        </div>
+        {% if loop.index <= 3 %}<div class="game-hot">HOT</div>{% endif %}
+        <div class="game-card-body">
+          <div>
+            <div class="game-card-name">{{ game.name }}</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">{{ game.description }}</div>
+          </div>
+          <div class="game-card-play" style="background:{{ game.color }}">▶</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- PROMOTIONS -->
+  {% if promos %}
+  <section>
+    <div class="section-hd">Active Bonuses</div>
+    <p class="section-sub">Exclusive offers for our players</p>
+    <div class="promos-grid">
+      {% for p in promos %}
+      <div class="promo-card">
+        <div class="promo-badge">{{ p.bonus_label or 'BONUS' }}</div>
+        <div class="promo-big">{% if p.bonus_pct %}+{{ p.bonus_pct }}%{% else %}🎁{% endif %}</div>
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <a href="/promotions" class="btn btn-outline">View All Promotions →</a>
+    </div>
+  </section>
+  <hr class="section-divider"/>
+  {% endif %}
+
+  <!-- FEATURES -->
+  <section>
+    <div class="section-hd">Why Play With Us</div>
+    <p class="section-sub">Built for players who want fast, fair, and fun</p>
+    <div class="features-grid">
+      <div class="feature"><div class="feature-icon">⚡</div><h3>Instant Access</h3><p>No downloads. Play directly from your browser on any device, any time.</p></div>
+      <div class="feature"><div class="feature-icon">🔒</div><h3>Secure & Trusted</h3><p>Your funds and data are protected with industry-standard encryption.</p></div>
+      <div class="feature"><div class="feature-icon">💸</div><h3>Fast Payouts</h3><p>Withdrawals processed within 24 hours. Up to $400/day cashout limit.</p></div>
+      <div class="feature"><div class="feature-icon">🎁</div><h3>Daily Bonuses</h3><p>40% first deposit bonus, referral rewards, and free spins for loyal players.</p></div>
+    </div>
+  </section>
+
+
+  <hr class="section-divider"/>
+
+  <!-- JULIA'S GAMES -->
+  <section id="julias-games">
+    <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.3rem">
+      <div class="section-hd" style="margin:0">Julia's Games</div>
+      <span style="background:linear-gradient(135deg,var(--neon),var(--neon2));color:#000;font-family:'Orbitron',sans-serif;font-size:.6rem;font-weight:900;padding:.2rem .6rem;border-radius:4px;letter-spacing:.5px">EXCLUSIVE</span>
+    </div>
+    <p class="section-sub">Games built exclusively for Julia Joseph players — play free right here!</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem">
+
+      <!-- BINGO CARD -->
+      <div class="game-card" onclick="window.location='/bingo'" style="cursor:pointer">
+        <div style="width:100%;height:130px;background:linear-gradient(135deg,#0a3d2e,#0d2b4a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+          <!-- Mini bingo preview -->
+          <div style="display:grid;grid-template-columns:repeat(5,24px);gap:3px;opacity:.9">
+            {% for i in range(25) %}
+            <div style="width:24px;height:24px;border-radius:3px;background:{% if i==12 %}linear-gradient(135deg,var(--neon),var(--neon2)){% elif i in [0,6,18,24] %}rgba(0,255,135,.3){% else %}rgba(255,255,255,.06){% endif %};border:1px solid {% if i==12 or i in [0,6,18,24] %}rgba(0,255,135,.4){% else %}rgba(255,255,255,.08){% endif %};display:flex;align-items:center;justify-content:center;font-size:.45rem;font-weight:700;color:{% if i==12 %}#000{% else %}rgba(255,255,255,.5){% endif %};font-family:'Orbitron',sans-serif">
+              {% if i==12 %}★{% else %}{{ range(1,76)|random }}{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          <div style="position:absolute;top:.4rem;right:.4rem;background:var(--neon);color:#000;font-size:.6rem;font-weight:900;padding:.15rem .4rem;border-radius:3px;font-family:'Orbitron',sans-serif">FREE</div>
+        </div>
+        <div class="game-card-body">
+          <div>
+            <div class="game-card-name">🎱 Bingo</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:.1rem">Julia's exclusive bingo</div>
+          </div>
+          <div class="game-card-play" style="background:var(--neon)">▶</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- PAYMENTS -->
+  <section style="text-align:center">
+    <div class="section-hd">Accepted Payments</div>
+    <p class="section-sub">Fast, secure deposit and withdrawal methods</p>
+    <div class="pay-grid">
+      <div class="pay-item"><div class="pay-icon">💵</div><div class="pay-name">CashApp</div><div class="pay-tag">$lucky7new</div></div>
+      <div class="pay-item"><div class="pay-icon">🏦</div><div class="pay-name">Chime</div><div class="pay-tag">$Abigail-Sandoval-15</div></div>
+      <div class="pay-item"><div class="pay-icon">◎</div><div class="pay-name">Solana</div><div class="pay-tag">SOL Network</div></div>
+      <div class="pay-item"><div class="pay-icon">⟠</div><div class="pay-name">Ethereum</div><div class="pay-tag">ETH / ERC-20</div></div>
+    </div>
+    <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="/signup" class="btn btn-neon btn-lg"><i class="fa fa-bolt"></i> Create Free Account</a>
+      <a href="/deposit" class="btn btn-outline btn-lg">Make a Deposit</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

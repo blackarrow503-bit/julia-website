@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Withdraw — Julia Joseph{% endblock %}
+{% block extra_css %}
+<style>
+.dep-wrap{max-width:560px;margin:2.5rem auto}
+.page-title{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.balance-banner{
+  background:rgba(0,255,135,.06);border:1px solid rgba(0,255,135,.2);
+  border-radius:10px;padding:1rem 1.4rem;margin-bottom:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.balance-banner span{color:var(--muted2);font-size:.85rem}
+.balance-banner strong{font-family:'Orbitron',sans-serif;font-size:1.6rem;color:var(--neon)}
+.info-box{background:rgba(255,61,94,.05);border:1px solid rgba(255,61,94,.15);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+.info-box h4{color:var(--red);margin-bottom:.6rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.7px}
+.info-box li{color:var(--muted2);font-size:.85rem;padding:.18rem 0;list-style:none}
+.info-box li::before{content:'• ';color:var(--red)}
+</style>
+{% endblock %}
+{% block content %}
+<main>
+<div class="dep-wrap">
+  <div class="page-title">💸 Request Withdrawal</div>
+  <p style="color:var(--muted2);margin-bottom:1.5rem">Withdrawals processed within 24 hours.</p>
+
+  <div class="balance-banner">
+    <span>Your Available Balance</span>
+    <strong>${{ "%.2f"|format(user.balance) }}</strong>
+  </div>
+
+  <div class="info-box">
+    <h4>Withdrawal Rules</h4>
+    <ul>
+      <li>Minimum withdrawal: $30</li>
+      <li>Maximum per 24 hours: $400 (deposits above $20)</li>
+      <li>Must present valid photo ID for redemption</li>
+      <li>Foul language will result in immediate ban</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label><i class="fa fa-gamepad"></i> Game Username</label>
+        <input type="text" name="game_username" required placeholder="Your in-game username"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa fa-dollar-sign"></i> Amount (USD)</label>
+        <input type="number" name="amount" required min="30" max="{{ user.balance }}" step="1" placeholder="Min $30"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fa fa-wallet"></i> Withdrawal Method</label>
+        <select name="method" required>
+          <option value="">— Select Method —</option>
+          <option value="CashApp">💵 CashApp ($lucky7new)</option>
+          <option value="Chime">🏦 Chime ($Abigail-Sandoval-15)</option>
+          <option value="Solana">◎ Solana (SOL)</option>
+          <option value="Ethereum">⟠ Ethereum (ETH)</option>
+        </select>
+      </div>
+      {% if user.balance < 30 %}
+      <div style="background:rgba(255,61,94,.08);border:1px solid rgba(255,61,94,.25);border-radius:9px;padding:1rem;margin-bottom:1.2rem;font-size:.85rem;color:var(--red)">
+        <i class="fa fa-exclamation-triangle"></i> Your balance (${{ "%.2f"|format(user.balance) }}) is below the $30 minimum. <a href="/deposit">Make a deposit first →</a>
+      </div>
+      {% endif %}
+      <button type="submit" class="btn btn-neon" style="width:100%;justify-content:center;padding:.75rem;font-size:.95rem" {% if user.balance < 30 %}disabled style="opacity:.5;cursor:not-allowed"{% endif %}>
+        <i class="fa fa-paper-plane"></i> Submit Withdrawal Request
+      </button>
+    </form>
+  </div>
+</div>
+</main>
+{% endblock %}

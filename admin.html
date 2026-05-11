@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — Julia Joseph{% endblock %}
+{% block extra_css %}
+<style>
+.page-title{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-bottom:2rem}
+.as{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;position:relative;overflow:hidden}
+.as::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--neon),var(--neon2))}
+.as .lbl{color:var(--muted2);font-size:.73rem;text-transform:uppercase;letter-spacing:.7px}
+.as .val{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:700;color:var(--neon);margin-top:.2rem}
+.admin-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab-btn{
+  background:var(--card2);border:1px solid var(--border);color:var(--muted2);
+  padding:.5rem 1.2rem;border-radius:8px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;
+  transition:all .2s;
+}
+.tab-btn.active,.tab-btn:hover{background:var(--neon);color:#000;border-color:var(--neon)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.sec-hd{font-weight:600;font-size:1rem;color:#fff;margin-bottom:1rem}
+.mini-form{display:flex;gap:.7rem;flex-wrap:wrap;align-items:flex-end;margin-bottom:1.5rem}
+.mini-form .form-group{flex:1;min-width:140px;margin:0}
+</style>
+{% endblock %}
+{% block content %}
+<main>
+  <div class="page-title">⚙️ Admin Panel</div>
+  <p style="color:var(--muted2);margin-bottom:1.5rem">Manage users, transactions, games, and promotions</p>
+
+  <div class="admin-stats">
+    <div class="as"><div class="lbl">Total Users</div><div class="val">{{ users|length }}</div></div>
+    <div class="as"><div class="lbl">Pending</div><div class="val" style="color:var(--gold)">{{ pending }}</div></div>
+    <div class="as"><div class="lbl">Transactions</div><div class="val">{{ txns|length }}</div></div>
+    <div class="as"><div class="lbl">Games</div><div class="val">{{ games|length }}</div></div>
+    <div class="as"><div class="lbl">Promotions</div><div class="val">{{ promos|length }}</div></div>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="tab-btn active" onclick="switchTab('transactions',this)">💰 Transactions</button>
+    <button class="tab-btn" onclick="switchTab('users',this)">👥 Users</button>
+    <button class="tab-btn" onclick="switchTab('games',this)">🎮 Games</button>
+    <button class="tab-btn" onclick="switchTab('promos',this)">🎁 Promotions</button>
+  </div>
+
+  <!-- TRANSACTIONS -->
+  <div class="tab-panel active card" id="tab-transactions">
+    <div class="sec-hd">All Transactions</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for t in txns %}
+          <tr>
+            <td style="color:var(--muted)">#{{ t.id }}</td>
+            <td><strong>{{ t.user.username }}</strong></td>
+            <td>{% if t.type=='deposit' %}<span style="color:var(--neon)">⬆ Deposit</span>{% else %}<span style="color:var(--red)">⬇ Withdraw</span>{% endif %}</td>
+            <td style="font-weight:600">${{ "%.2f"|format(t.amount) }}</td>
+            <td style="color:var(--muted2)">{{ t.method }}</td>
+            <td><span class="badge badge-{{ t.status }}">{{ t.status|upper }}</span></td>
+            <td style="color:var(--muted)">{{ t.created_at.strftime('%b %d %H:%M') }}</td>
+            <td>
+              {% if t.status=='pending' %}
+              <a href="/admin/transaction/{{ t.id }}/approve" class="btn btn-neon btn-sm">✓</a>
+              <a href="/admin/transaction/{{ t.id }}/reject"  class="btn btn-red  btn-sm" style="margin-left:.3rem">✗</a>
+              {% else %}<span style="color:var(--muted);font-size:.8rem">—</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+          {% if not txns %}<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:2rem">No transactions yet.</td></tr>{% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- USERS -->
+  <div class="tab-panel card" id="tab-users">
+    <div class="sec-hd">All Users</div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Balance</th><th>Admin</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td style="color:var(--muted)">#{{ u.id }}</td>
+            <td><strong>{{ u.username }}</strong></td>
+            <td style="color:var(--muted2)">{{ u.email }}</td>
+            <td style="color:var(--neon);font-weight:600">${{ "%.2f"|format(u.balance) }}</td>
+            <td>{% if u.is_admin %}<span style="color:var(--neon)">✓</span>{% else %}—{% endif %}</td>
+            <td>{% if u.is_active %}<span class="badge badge-approved">ACTIVE</span>{% else %}<span class="badge badge-rejected">BANNED</span>{% endif %}</td>
+            <td style="color:var(--muted)">{{ u.created_at.strftime('%b %d, %Y') }}</td>
+            <td><a href="/admin/user/{{ u.id }}/toggle" class="btn btn-sm {% if u.is_active %}btn-red{% else %}btn-neon{% endif %}">{% if u.is_active %}Ban{% else %}Activate{% endif %}</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- GAMES -->
+  <div class="tab-panel card" id="tab-games">
+    <div class="sec-hd">Add New Game</div>
+    <form method="POST" action="/admin/add_game" class="mini-form">
+      <div class="form-group"><label>Name</label><input type="text" name="name" required placeholder="Game Name"/></div>
+      <div class="form-group"><label>Image URL</label><input type="url" name="image_url" placeholder="https://..."/></div>
+      <div class="form-group"><label>Player Link</label><input type="url" name="player_link" placeholder="https://..."/></div>
+      <div class="form-group"><label>Description</label><input type="text" name="description" placeholder="Short desc"/></div>
+      <div class="form-group"><label>Color</label><input type="color" name="color" value="#00ff87" style="height:42px;padding:.3rem"/></div>
+      <button type="submit" class="btn btn-neon" style="height:42px;align-self:flex-end;white-space:nowrap">+ Add Game</button>
+    </form>
+    <div class="sec-hd" style="margin-top:1.5rem">All Games ({{ games|length }})</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem">
+      {% for g in games %}
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden">
+        {% if g.image_url %}<img src="{{ g.image_url }}" alt="{{ g.name }}" style="width:100%;height:90px;object-fit:cover" onerror="this.style.display='none'"/>{% endif %}
+        <div style="padding:.7rem">
+          <div style="font-weight:600;font-size:.88rem;color:#fff">{{ g.name }}</div>
+          <div style="font-size:.72rem;color:var(--muted);margin:.2rem 0">{{ g.description }}</div>
+          {% if g.player_link %}<a href="{{ g.player_link }}" target="_blank" style="font-size:.72rem;color:var(--neon2)">Open Link ↗</a>{% endif %}
+          <div style="display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap">
+            <span class="badge {% if g.is_active %}badge-approved{% else %}badge-rejected{% endif %}">{% if g.is_active %}Active{% else %}Off{% endif %}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- PROMOS -->
+  <div class="tab-panel card" id="tab-promos">
+    <div class="sec-hd">Add New Promotion</div>
+    <form method="POST" action="/admin/add_promo">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+        <div class="form-group"><label>Title</label><input type="text" name="title" required placeholder="e.g. Weekend Bonus"/></div>
+        <div class="form-group"><label>Bonus %</label><input type="number" name="bonus_pct" min="0" max="100" placeholder="40"/></div>
+        <div class="form-group"><label>Badge Label</label><input type="text" name="bonus_label" placeholder="e.g. FIRST DEPOSIT"/></div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea name="description" rows="2" placeholder="Describe the promotion..."></textarea></div>
+      <button type="submit" class="btn btn-neon">+ Add Promotion</button>
+    </form>
+    <div class="sec-hd" style="margin-top:1.5rem">Active Promotions</div>
+    <table>
+      <thead><tr><th>Title</th><th>Label</th><th>Bonus</th><th>Description</th><th>Created</th></tr></thead>
+      <tbody>
+        {% for p in promos %}
+        <tr>
+          <td><strong>{{ p.title }}</strong></td>
+          <td style="color:var(--neon);font-size:.78rem">{{ p.bonus_label }}</td>
+          <td>{% if p.bonus_pct %}<span class="badge badge-approved">+{{ p.bonus_pct }}%</span>{% else %}<span class="badge badge-approved">FIXED</span>{% endif %}</td>
+          <td style="color:var(--muted2)">{{ p.description[:60] }}{% if p.description|length > 60 %}...{% endif %}</td>
+          <td style="color:var(--muted)">{{ p.created_at.strftime('%b %d, %Y') }}</td>
+        </tr>
+        {% endfor %}
+        {% if not promos %}<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:2rem">No promotions yet.</td></tr>{% endif %}
+      </tbody>
+    </table>
+  </div>
+</main>
+<script>
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+</script>
+{% endblock %}

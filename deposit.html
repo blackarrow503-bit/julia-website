@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Deposit — Julia Joseph{% endblock %}
+{% block extra_css %}
+<style>
+.dep-wrap{max-width:580px;margin:2.5rem auto}
+.page-title{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.info-box{background:rgba(0,255,135,.05);border:1px solid rgba(0,255,135,.15);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+.info-box h4{color:var(--neon);margin-bottom:.6rem;font-size:.82rem;text-transform:uppercase;letter-spacing:.7px}
+.info-box li{color:var(--muted2);font-size:.85rem;padding:.18rem 0;list-style:none}
+.info-box li::before{content:'✓ ';color:var(--neon)}
+.amount-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem}
+.amt-btn{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:8px;padding:.65rem;text-align:center;cursor:pointer;
+  font-weight:600;color:var(--text);transition:all .2s;
+  font-family:'DM Sans',sans-serif;font-size:.95rem;
+}
+.amt-btn:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,255,135,.05)}
+
+/* PAYMENT METHOD CARDS */
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+.pay-method-card{
+  background:var(--card2);border:2px solid var(--border);
+  border-radius:10px;padding:1rem;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:.8rem;
+}
+.pay-method-card:hover,.pay-method-card.selected{border-color:var(--neon);background:rgba(0,255,135,.05)}
+.pay-method-card input[type=radio]{display:none}
+.pay-icon-big{font-size:1.5rem}
+.pay-info h4{font-size:.9rem;font-weight:600;color:#fff}
+.pay-info p{font-size:.75rem;color:var(--neon);font-family:monospace}
+
+.address-box{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;padding:.8rem 1rem;margin-top:.8rem;
+  font-family:monospace;font-size:.8rem;color:var(--muted2);
+  word-break:break-all;display:none;
+}
+.address-box.show{display:block}
+.copy-btn{
+  display:block;margin-top:.5rem;background:rgba(0,255,135,.1);
+  border:1px solid rgba(0,255,135,.2);border-radius:6px;
+  color:var(--neon);font-size:.78rem;font-weight:600;
+  padding:.35rem .8rem;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .2s;
+}
+.copy-btn:hover{background:rgba(0,255,135,.2)}
+</style>
+{% endblock %}
+{% block content %}
+<main>
+<div class="dep-wrap">
+  <div class="page-title">💵 Make a Deposit</div>
+  <p style="color:var(--muted2);margin-bottom:1.5rem">Submit your deposit request. Funds credited after admin confirmation.</p>
+
+  <div class="info-box">
+    <h4>Deposit Rules</h4>
+    <ul>
+      <li>Minimum deposit: $5</li>
+      <li>First deposit earns 40% bonus!</li>
+      <li>Claims must be made within 24 hours</li>
+      <li>Must be 18 years of age or older</li>
+      <li>Pending/on-hold funds will NOT be added</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Quick Amount</label>
+        <div class="amount-grid">
+          {% for a in [10,20,50,100] %}
+          <button type="button" class="amt-btn" onclick="document.getElementById('amtInput').value='{{ a }}'">${{ a }}</button>
+          {% endfor %}
+        </div>
+        <input type="number" name="amount" id="amtInput" required min="5" step="1" placeholder="Enter amount (min $5)"/>
+      </div>
+
+      <div class="form-group">
+        <label>Select Payment Method</label>
+        <div class="pay-methods">
+          <label class="pay-method-card" onclick="showAddress('cashapp')">
+            <input type="radio" name="method" value="CashApp" required/>
+            <div class="pay-icon-big">💵</div>
+            <div class="pay-info"><h4>CashApp</h4><p>$lucky7new</p></div>
+          </label>
+          <label class="pay-method-card" onclick="showAddress('chime')">
+            <input type="radio" name="method" value="Chime"/>
+            <div class="pay-icon-big">🏦</div>
+            <div class="pay-info"><h4>Chime</h4><p>$Abigail-Sandoval-15</p></div>
+          </label>
+          <label class="pay-method-card" onclick="showAddress('solana')">
+            <input type="radio" name="method" value="Solana"/>
+            <div class="pay-icon-big">◎</div>
+            <div class="pay-info"><h4>Solana</h4><p>SOL Network</p></div>
+          </label>
+          <label class="pay-method-card" onclick="showAddress('eth')">
+            <input type="radio" name="method" value="Ethereum"/>
+            <div class="pay-icon-big">⟠</div>
+            <div class="pay-info"><h4>Ethereum</h4><p>ERC-20</p></div>
+          </label>
+        </div>
+
+        <!-- Address Reveal Boxes -->
+        <div id="addr-cashapp" class="address-box">
+          <strong style="color:var(--neon)">CashApp Tag:</strong> $lucky7new<br>
+          <strong style="color:var(--neon)">Name:</strong> Fish House
+          <button type="button" class="copy-btn" onclick="copyText('$lucky7new')">📋 Copy CashApp Tag</button>
+        </div>
+        <div id="addr-chime" class="address-box">
+          <strong style="color:var(--neon)">Chime Sign:</strong> $Abigail-Sandoval-15<br>
+          <strong style="color:var(--neon)">Name:</strong> Abigail Sandoval
+          <button type="button" class="copy-btn" onclick="copyText('$Abigail-Sandoval-15')">📋 Copy Chime Sign</button>
+        </div>
+        <div id="addr-solana" class="address-box">
+          <strong style="color:var(--neon)">SOL Address:</strong><br>
+          25HGEPAXhPcGw83q4dKB3JMBLaQZrrL8sDtNJe5VBsSB
+          <button type="button" class="copy-btn" onclick="copyText('25HGEPAXhPcGw83q4dKB3JMBLaQZrrL8sDtNJe5VBsSB')">📋 Copy SOL Address</button>
+        </div>
+        <div id="addr-eth" class="address-box">
+          <strong style="color:var(--neon)">ETH Address:</strong><br>
+          0x1DE2d35DEC15C7CF7fB71D652C2358De25976c33
+          <button type="button" class="copy-btn" onclick="copyText('0x1DE2d35DEC15C7CF7fB71D652C2358De25976c33')">📋 Copy ETH Address</button>
+        </div>
+      </div>
+
+      <div style="background:rgba(0,204,255,.06);border:1px solid rgba(0,204,255,.2);border-radius:9px;padding:1rem;margin-bottom:1.2rem;font-size:.85rem;color:var(--muted2);line-height:1.6">
+        <i class="fa fa-info-circle" style="color:var(--neon2)"></i>
+        Send your payment to the address shown above, then submit this form. Contact us on <a href="https://t.me/juwa_recharge_bot" target="_blank">Telegram</a> or <a href="https://www.facebook.com/profile.php?id=100073108195978" target="_blank">Facebook</a> after sending.
+      </div>
+
+      <button type="submit" class="btn btn-neon" style="width:100%;justify-content:center;padding:.75rem;font-size:.95rem">
+        <i class="fa fa-paper-plane"></i> Submit Deposit Request
+      </button>
+    </form>
+  </div>
+</div>
+</main>
+
+<script>
+function showAddress(type) {
+  ['cashapp','chime','solana','eth'].forEach(t => {
+    document.getElementById('addr-'+t).classList.remove('show');
+  });
+  document.getElementById('addr-'+type).classList.add('show');
+  document.querySelectorAll('.pay-method-card').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+</script>
+{% endblock %}
